@@ -2,7 +2,7 @@
 %define _disable_ld_no_undefined 1
 
 Name:		gromox
-Version:	3.13
+Version:	3.14
 Release:	1
 Source0:	https://github.com/grommunio/gromox/releases/download/gromox-%{version}/gromox-%{version}.tar.zst
 Summary:	Groupware server backend for grommunio
@@ -11,7 +11,6 @@ License:	AGPL-3.0
 Group:		Servers
 BuildRequires:	autoconf automake slibtool make
 BuildRequires:	php-devel
-BuildRequires:	pkgconfig(wmime)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(fmt)
 BuildRequires:	pkgconfig(libHX)
@@ -20,6 +19,7 @@ BuildRequires:	pkgconfig(sqlite3)
 BuildRequires:	pkgconfig(tinyxml2)
 BuildRequires:	pkgconfig(libzstd)
 BuildRequires:	pkgconfig(libcurl)
+BuildRequires:	pkgconfig(wmime) >= 1.3.0
 BuildRequires:	pkgconfig(ldap)
 BuildRequires:	pkgconfig(mariadb)
 BuildRequires:	pkgconfig(libxxhash)
@@ -267,10 +267,6 @@ mkdir -p %{buildroot}/srv/mail/gromox/queue/{cache,mess,save,timer}
 %{_libexecdir}/gromox/event
 %{_unitdir}/gromox-event.service
 %doc %{_mandir}/man8/event.8gx*
-# Background worker/cron
-%{_libexecdir}/gromox/timer
-%{_unitdir}/gromox-timer.service
-%doc %{_mandir}/man8/timer.8gx*
 # Instance store
 %{_libexecdir}/gromox/istore
 %{_unitdir}/gromox-istore.service
@@ -290,7 +286,6 @@ mkdir -p %{buildroot}/srv/mail/gromox/queue/{cache,mess,save,timer}
 # Core libraries
 %{_libdir}/gromox/libgxs_mysql_adaptor.so*
 %{_libdir}/gromox/libgxs_ruleproc.so*
-%{_libdir}/gromox/libgxs_timer_agent.so*
 %{_libdir}/gromox/libgxs_event_proxy.so*
 %{_libdir}/gromox/libgromox_abtree.so*
 %{_libdir}/gromox/libgromox_auth.so*
@@ -335,7 +330,6 @@ mkdir -p %{buildroot}/srv/mail/gromox/queue/{cache,mess,save,timer}
 %doc %{_mandir}/man4/mh_emsmdb.4gx*
 %doc %{_mandir}/man4/mh_nsp.4gx*
 %doc %{_mandir}/man4/midb_agent.4gx*
-%doc %{_mandir}/man4/timer_agent.4gx*
 %doc %{_mandir}/man4/user_filter.4gx*
 %doc %{_mandir}/man5/gromox-selinux.5*
 %doc %{_mandir}/man7/mapi.7gx*
@@ -404,9 +398,6 @@ mkdir -p %{buildroot}/srv/mail/gromox/queue/{cache,mess,save,timer}
 
 %files -n php-gromox
 %{_datadir}/gromox/http/php
-%{_datadir}/gromox/conf.php
-%{_datadir}/gromox/db.php
-%{_datadir}/gromox/submit.php
 %{_datadir}/gromox/fpm-gromox.conf.sample
 %{_sysconfdir}/php.d/mapi.ini
 %{_libdir}/php/extensions/mapi.so
